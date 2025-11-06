@@ -20,6 +20,7 @@ let app = express();
 app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded());
+require("dotenv").config();
 app.use("/profilePics", express.static("profilePics"));
 app.use(express.static(path.join(__dirname, "./client/build")));
 
@@ -79,7 +80,7 @@ app.post("/login", upload.none(), async (req, res) => {
 //   res.sendFile("./client/build/index.html");
 // });
 
-app.listen(4567, () => {
+app.listen(process.env.PORT, () => {
   console.log("Listening to port 4567");
 });
 
@@ -98,7 +99,7 @@ let User = new mongoose.model("user", userSchema, "users");
 let connectToMDB = async () => {
   try {
     await mongoose.connect(
-      "mongodb+srv://manjunadhb:manjunadhb@batch2501cluster.efxdba2.mongodb.net/BRNDB?retryWrites=true&w=majority&appName=Batch2501Cluster"
+      process.env.MONGODBYRL
     );
     console.log("Successfully connected to MDB");
   } catch (err) {
